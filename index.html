@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chalearn Academy</title>
+<style>
+:root{--navy:#10243a;--blue:#2463eb;--cyan:#28b8c7;--ink:#182638;--muted:#66758a;--bg:#f4f7fb;--line:#e4eaf2;--white:#fff;--green:#16a36a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;color:var(--navy)}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:white;font-weight:900}
+.brand small{display:block;font-size:10px;letter-spacing:2px;color:#8090a4;font-weight:700}
+.top-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+.pill{background:#eaf7f8;color:#13808a;border-radius:30px;padding:7px 12px;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:34px 24px 70px}
+.hero{background:linear-gradient(115deg,#10243a,#183e62 62%,#167f91);border-radius:24px;color:white;padding:42px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;overflow:hidden}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#8ce5e9;font-weight:800}
+.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:13px 0}
+.hero p{color:#d2e0eb;line-height:1.7;max-width:580px;margin:0 0 23px}
+.hero-art{display:flex;align-items:center;justify-content:center}
+.orbit{width:210px;height:210px;border:1px solid #ffffff45;border-radius:50%;display:grid;place-items:center}
+.book{font-size:58px}
+.btn{padding:12px 18px;border-radius:11px;font-weight:750}
+.primary{background:var(--blue);color:white}
+.light{background:white;color:var(--navy)}
+.ghost{background:#eef3fb;color:#31506d}
+.small{padding:8px 12px;font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:32px 0 16px}
+.section-head h2{margin:0;font-size:21px}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 5px 18px #172d4708}
+.role-card{cursor:pointer;transition:.18s}
+.role-card:hover{border-color:#9bb9f8;transform:translateY(-3px)}
+.icon{width:46px;height:46px;border-radius:14px;background:#edf3ff;display:grid;place-items:center;font-size:23px;margin-bottom:14px}
+.role-card h3{margin:0 0 7px}
+.role-card p{color:var(--muted);font-size:13px;line-height:1.55;min-height:40px}
+.arrow{color:var(--blue);font-weight:800;font-size:13px}
+.notice{margin-top:18px;background:#eaf7f8;border:1px solid #c9eef0;color:#24616a;border-radius:13px;padding:13px 16px;font-size:13px;line-height:1.55}
+.workspace{display:grid;grid-template-columns:230px 1fr;gap:20px;margin-top:28px}
+.sidebar{background:var(--navy);color:#d5e1ed;border-radius:18px;padding:20px 13px;min-height:570px}
+.sidebrand{padding:0 10px 20px;border-bottom:1px solid #ffffff20;margin-bottom:14px}
+.sidebrand strong{display:block;color:white;font-size:16px}
+.sidebrand span{font-size:11px;color:#93a9bd}
+.navbtn{width:100%;text-align:left;color:#c3d1df;background:transparent;padding:12px 13px;border-radius:10px;margin:3px 0;font-size:13px}
+.navbtn.active,.navbtn:hover{background:#ffffff18;color:white}
+.navbtn span{display:inline-block;width:25px}
+.sidebottom{margin-top:35px;padding:12px;color:#8fa5ba;font-size:11px;line-height:1.5}
+.content{min-width:0}
+.welcome{display:flex;justify-content:space-between;align-items:center;margin:2px 0 20px}
+.welcome h2{margin:0;font-size:25px}
+.welcome p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.avatar{width:42px;height:42px;background:#dce9ff;color:#285bc0;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:18px}
+.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat span{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin-top:5px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;margin-bottom:16px}
+.panel h3{margin:0 0 5px;font-size:17px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 17px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.course{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid var(--line)}
+.course-icon{width:42px;height:42px;border-radius:12px;background:#eef4ff;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.course strong{font-size:13px;display:block}
+.course small{font-size:11px;color:var(--muted)}
+.course .btn{margin-left:auto;white-space:nowrap}
+label{display:block;font-size:12px;font-weight:750;color:#405168;margin:13px 0 6px}
+input,textarea,select{width:100%;border:1px solid #dbe3ed;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}
+textarea{min-height:145px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.muted{color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+.lesson-row{padding:14px;border:1px solid var(--line);border-radius:12px;margin:10px 0;display:flex;align-items:center;gap:12px}
+.lesson-row .btn{margin-left:auto}
+.video{background:#101f32;color:white;border-radius:15px;min-height:240px;display:grid;place-items:center;text-align:center;padding:25px}
+.play{width:62px;height:62px;border-radius:50%;background:#fff;color:#2463eb;font-size:24px;display:grid;place-items:center;margin:0 auto 13px}
+.progress{height:6px;background:#e8eef6;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;width:65%;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#10243a;color:#fff;padding:12px 18px;border-radius:12px;z-index:10;font-size:13px}
+footer{text-align:center;color:#91a0b2;font-size:11px;margin-top:28px}
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding:30px}
+.hero-art{display:none}
+.grid{grid-template-columns:1fr}
+.workspace{grid-template-columns:1fr}
+.sidebar{min-height:auto}
+.sidebottom{display:none}
+.stats{grid-template-columns:1fr 1fr}
+.formgrid{grid-template-columns:1fr}
+.topbar{padding:0 18px}
+main{padding:22px 15px 50px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <div class="brand"><div class="logo">C</div><div>CHALEARN<small>ACADEMY</small></div></div>
+ <div class="top-right"><span class="pill">LEARN TODAY, LEAD TOMORROW</span></div>
+</header>
+
+<main>
+<section id="home">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">A new way to teach and learn</div>
+   <h1>Knowledge becomes<br>an experience.</h1>
+   <p>Chalearn Academy is an online school. Teachers provide written teaching materials; Chalearn transforms them into engaging video lessons; students learn through the videos.</p>
+   <button class="btn light" onclick="showRole()">Enter the academy →</button>
+  </div>
+  <div class="hero-art"><div class="orbit"><div class="book">📚</div></div></div>
+ </div>
+
+ <div class="section-head">
+  <div><h2>Welcome to your school</h2><p>Choose how you want to enter Chalearn Academy.</p></div>
+ </div>
+
+ <div class="grid">
+  <div class="card role-card" onclick="login('teacher')">
+   <div class="icon">👩🏽‍🏫</div><h3>I'm a Teacher</h3>
+   <p>Create courses, upload teaching text, and turn your knowledge into video lessons.</p>
+   <div class="arrow">Teacher portal →</div>
+  </div>
+  <div class="card role-card" onclick="login('student')">
+   <div class="icon">🎓</div><h3>I'm a Student</h3>
+   <p>Sign in to your assigned courses and learn through generated video lessons.</p>
+   <div class="arrow">Student portal →</div>
+  </div>
+  <div class="card">
+   <div class="icon">✨</div><h3>How Chalearn works</h3>
+   <p>Teachers bring the knowledge. Chalearn prepares the video lessons. Students learn.</p>
+   <div class="arrow">One connected school</div>
+  </div>
+ </div>
+
+ <div class="notice"><strong>Prototype note:</strong> This is a clickable design demonstration. Forms and navigation work in this preview, but accounts, uploads, video generation and saved data are simulated—not connected to a live database yet.</div>
+</section>
+
+<section id="login" class="hidden">
+ <div class="panel" style="max-width:520px;margin:25px auto">
+  <button class="btn ghost small" onclick="goHome()">← Back</button>
+  <div style="text-align:center;margin:18px 0">
+   <div class="icon" style="margin:0 auto 12px">🔐</div>
+   <h2 id="loginTitle">Teacher sign in</h2>
+   <p class="muted" id="loginDesc">Access your teaching workspace.</p>
+  </div>
+  <label>Email address</label><input id="email" type="email" placeholder="name@example.com">
+  <label>Password</label><input id="password" type="password" placeholder="Enter your password">
+  <button class="btn primary" style="width:100%;margin-top:18px" onclick="enterDashboard()">Sign in to Chalearn</button>
+  <p class="muted" style="text-align:center;margin-top:14px" id="loginFoot">Demo: enter any email and password.</p>
+ </div>
+</section>
+
+<section id="teacher" class="hidden">
+ <div class="workspace">
+  <aside class="sidebar">
+   <div class="sidebrand"><strong>Teacher Workspace</strong><span>Chalearn Academy</span></div>
+   <button class="navbtn active" data-page="tdash" onclick="teacherPage('tdash',this)"><span>▦</span>Overview</button>
+   <button class="navbtn" data-page="create" onclick="teacherPage('create',this)"><span>＋</span>Create a course</button>
+   <button class="navbtn" data-page="materials" onclick="teacherPage('materials',this)"><span>▤</span>Teaching materials</button>
+   <button class="navbtn" data-page="students" onclick="teacherPage('students',this)"><span>♙</span>Register students</button>
+   <button class="navbtn" data-page="tlessons" onclick="teacherPage('tlessons',this)"><span>▶</span>Generated lessons</button>
+   <div class="sidebottom">Your knowledge can reach learners through clear, organised video lessons.</div>
+   <button class="navbtn" onclick="goHome()"><span>↪</span>Exit portal</button>
+  </aside>
+
+  <div class="content">
+   <div class="welcome"><div><h2 id="teacherHeading">Good day, Teacher 👋</h2><p>Manage your courses and teaching materials.</p></div><div class="avatar">T</div></div>
+
+   <div id="tdash">
+    <div class="stats">
+     <div class="stat"><span>My courses</span><strong id="courseCount">2</strong></div>
+     <div class="stat"><span>Registered students</span><strong id="studentCount">36</strong></div>
+     <div class="stat"><span>Video lessons</span><strong id="lessonCount">8</strong></div>
+    </div>
+    <div class="panel">
+     <div class="row"><div><h3>Your courses</h3><p class="sub">Courses you teach at Chalearn Academy.</p></div><button class="btn primary small" onclick="teacherPage('create')">＋ New course</button></div>
+     <div id="courseList">
+      <div class="course"><div class="course-icon">🧪</div><div><strong>Introduction to Biology</strong><small>BIO101 · 4 lessons · 22 students</small></div><button class="btn ghost small" onclick="teacherPage('materials')">Manage</button></div>
+      <div class="course"><div class="course-icon">💻</div><div><strong>Introduction to Data Science</strong><small>DS101 · 4 lessons · 14 students</small></div><button class="btn ghost small" onclick="teacherPage('materials')">Manage</button></div>
+     </div>
+    </div>
+    <div class="panel"><h3>Your teaching workflow</h3><p class="sub">Move from written knowledge to a student-ready lesson.</p><div class="row muted"><span>1. Create course</span><span>2. Add teaching text</span><span>3. Generate video</span><span>4. Assign students</span></div></div>
+   </div>
+
+   <div id="create" class="panel hidden">
+    <h3>Create a course</h3><p class="sub">Set up a subject that students can enrol in through teacher registration.</p>
+    <div class="formgrid">
+     <div><label>Course name</label><input id="cname" placeholder="e.g. Basic Mathematics"></div>
+     <div><label>Course code</label><input id="ccode" placeholder="e.g. MAT101"></div>
+    </div>
+    <label>Course description</label><textarea id="cdesc" style="min-height:85px" placeholder="What will students learn?"></textarea>
+    <button class="btn primary" onclick="createCourse()">Create course</button>
+   </div>
+
+   <div id="materials" class="panel hidden">
+    <h3>Upload teaching text material</h3><p class="sub">Provide the written content you want Chalearn to organise into video lessons.</p>
+    <label>Select course</label><select id="materialCourse"><option>Introduction to Biology (BIO101)</option><option>Introduction to Data Science (DS101)</option></select>
+    <label>Lesson or topic title</label><input id="topic" placeholder="e.g. The characteristics of living things">
+    <label>Teaching text material</label><textarea id="teachingText" placeholder="Paste or type your teaching notes here. Include definitions, explanations, examples and important points..."></textarea>
+    <label>Or choose a document (visual demo only)</label><input type="file" id="fileInput" accept=".txt,.doc,.docx,.pdf">
+    <p class="muted">In the full platform, uploaded text and documents will be processed into organised lessons and animation scripts.</p>
+    <button class="btn primary" onclick="generateLesson()">Prepare video lesson →</button>
+   </div>
+
+   <div id="students" class="panel hidden">
+    <h3>Register a student</h3><p class="sub">Teachers register students and assign them to courses. Students do not self-register.</p>
+    <div class="formgrid">
+     <div><label>Student full name</label><input id="sname" placeholder="Full name"></div>
+     <div><label>Student email</label><input id="semail" type="email" placeholder="student@example.com"></div>
+    </div>
+    <label>Assign course</label><select id="scourse"><option>Introduction to Biology (BIO101)</option><option>Introduction to Data Science (DS101)</option></select>
+    <button class="btn primary" onclick="registerStudent()">Register student</button>
+    <div class="notice">The real platform will send or provide secure login credentials to the registered student.</div>
+   </div>
+
+   <div id="tlessons" class="panel hidden">
+    <h3>Generated video lessons</h3><p class="sub">Preview the lessons prepared from your teaching materials.</p>
+    <div id="teacherLessons">
+     <div class="lesson-row"><div class="course-icon">▶</div><div><strong>Introduction to Biology — What is Biology?</strong><div class="muted">Video lesson · Ready for students</div></div><button class="btn ghost small" onclick="playLesson('What is Biology?')">Preview</button></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="student" class="hidden">
+ <div class="workspace">
+  <aside class="sidebar">
+   <div class="sidebrand"><strong>Student Learning</strong><span>Chalearn Academy</span></div>
+   <button class="navbtn active" onclick="studentPage('sdash',this)"><span>▦</span>My classroom</button>
+   <button class="navbtn" onclick="studentPage('slessons',this)"><span>▶</span>My video lessons</button>
+   <button class="navbtn" onclick="studentPage('profile',this)"><span>♙</span>My profile</button>
+   <div class="sidebottom">Learn at your pace. Understand one lesson at a time.</div>
+   <button class="navbtn" onclick="goHome()"><span>↪</span>Exit portal</button>
+  </aside>
+
+  <div class="content">
+   <div class="welcome"><div><h2>Welcome to your classroom 🎓</h2><p>Your teacher has made these courses available to you.</p></div><div class="avatar">S</div></div>
+   <div id="sdash">
+    <div class="stats">
+     <div class="stat"><span>Assigned courses</span><strong>2</strong></div>
+     <div class="stat"><span>Available lessons</span><strong id="studentLessonCount">8</strong></div>
+     <div class="stat"><span>Learning progress</span><strong>65%</strong></div>
+    </div>
+    <div class="panel">
+     <h3>My courses</h3><p class="sub">Choose a course to continue learning.</p>
+     <div class="course"><div class="course-icon">🧪</div><div style="flex:1"><strong>Introduction to Biology</strong><small>BIO101 · 4 video lessons</small><div class="progress"><i style="width:70%"></i></div></div><button class="btn primary small" onclick="studentPage('slessons')">Open course</button></div>
+     <div class="course"><div class="course-icon">💻</div><div style="flex:1"><strong>Introduction to Data Science</strong><small>DS101 · 4 video lessons</small><div class="progress"><i style="width:45%"></i></div></div><button class="btn primary small" onclick="studentPage('slessons')">Open course</button></div>
+    </div>
+   </div>
+
+   <div id="slessons" class="panel hidden">
+    <h3>My video lessons</h3><p class="sub">Select a lesson to start learning.</p>
+    <div class="lesson-row"><div class="course-icon">▶</div><div><strong>Lesson 1: What is Biology?</strong><div class="muted">Introduction to Biology · 08:24</div></div><button class="btn primary small" onclick="playLesson('What is Biology?')">Watch</button></div>
+    <div class="lesson-row"><div class="course-icon">▶</div><div><strong>Lesson 2: Characteristics of Living Things</strong><div class="muted">Introduction to Biology · 12:10</div></div><button class="btn primary small" onclick="playLesson('Characteristics of Living Things')">Watch</button></div>
+    <div class="lesson-row"><div class="course-icon">▶</div><div><strong>Lesson 1: What is Data Science?</strong><div class="muted">Introduction to Data Science · 09:15</div></div><button class="btn primary small" onclick="playLesson('What is Data Science?')">Watch</button></div>
+    <div id="player" class="hidden" style="margin-top:18px">
+     <div class="video"><div><div class="play" onclick="togglePlay()">▶</div><strong id="videoTitle">Lesson video</strong><p style="color:#b8c9d9;font-size:12px">Animated lesson preview · Sample player</p></div></div>
+     <div class="row muted" style="margin-top:9px"><span id="playState">Ready to play</span><span>00:00 / 08:24</span></div>
+    </div>
+   </div>
+
+   <div id="profile" class="panel hidden">
+    <h3>My profile</h3><p class="sub">Your student account details.</p>
+    <label>Name</label><input value="Student Learner" readonly>
+    <label>Email</label><input id="studentEmail" value="student@example.com" readonly>
+    <p class="muted">Your account and course access are managed by your teacher.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>CHALEARN ACADEMY · Learn Today, Lead Tomorrow · Interactive concept prototype</footer>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+let role='teacher', lessonTotal=8, studentTotal=36;
+const sections=['home','login','teacher','student'];
+
+function show(id){
+ sections.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function showRole(){show('home')}
+function goHome(){show('home')}
+
+function login(r){
+ role=r;
+ document.getElementById('loginTitle').textContent=r==='teacher'?'Teacher sign in':'Student sign in';
+ document.getElementById('loginDesc').textContent=r==='teacher'?'Access your teaching workspace.':'Access your assigned courses and video lessons.';
+ document.getElementById('loginFoot').textContent=r==='teacher'?'Demo: enter any email and password.':'Students are registered by their teachers. Demo: enter any email and password.';
+ show('login');
+}
+
+function enterDashboard(){
+ let e=document.getElementById('email').value;
+ let p=document.getElementById('password').value;
+ if(!e||!p){toast('Enter an email address and password to continue.');return}
+ if(role==='teacher'){
+  document.getElementById('teacherHeading').textContent='Good day, Teacher 👋';
+  show('teacher');
+ }else{
+  document.getElementById('studentEmail').value=e;
+  show('student');
+ }
+ toast('Demo sign-in successful. This is not a real account system.');
+}
+
+function teacherPage(id,btn){
+ ['tdash','create','materials','students','tlessons'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+ document.querySelectorAll('#teacher .navbtn[data-page]').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else{
+  let b=document.querySelector('#teacher [data-page="'+id+'"]');
+  if(b)b.classList.add('active');
+ }
+}
+
+function studentPage(id,btn){
+ ['sdash','slessons','profile'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+ document.querySelectorAll('#student .navbtn').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+
+function toast(msg){
+ let t=document.getElementById('toast');
+ t.textContent=msg;
+ t.classList.remove('hidden');
+ setTimeout(()=>t.classList.add('hidden'),3000);
+}
+
+function createCourse(){
+ let n=document.getElementById('cname').value.trim();
+ let c=document.getElementById('ccode').value.trim();
+ if(!n||!c){toast('Add a course name and course code.');return}
+ let list=document.getElementById('courseList');
+ let d=document.createElement('div');
+ d.className='course';
+ d.innerHTML='<div class="course-icon">📘</div><div><strong></strong><small></small></div><button class="btn ghost small">Manage</button>';
+ d.querySelector('strong').textContent=n;
+ d.querySelector('small').textContent=c+' · New course';
+ list.appendChild(d);
+ document.getElementById('courseCount').textContent=Number(document.getElementById('courseCount').textContent)+1;
+ document.getElementById('materialCourse').add(new Option(n+' ('+c+')'));
+ document.getElementById('scourse').add(new Option(n+' ('+c+')'));
+ document.getElementById('cname').value='';
+ document.getElementById('ccode').value='';
+ document.getElementById('cdesc').value='';
+ toast('Course created in this prototype.');
+}
+
+function generateLesson(){
+ let topic=document.getElementById('topic').value.trim();
+ let textValue=document.getElementById('teachingText').value.trim();
+ if(!topic||!textValue){toast('Add a lesson title and teaching text first.');return}
+ let d=document.createElement('div');
+ d.className='lesson-row';
+ d.innerHTML='<div class="course-icon">✨</div><div><strong></strong><div class="muted">Prepared from your teaching text · Demo status</div></div><button class="btn ghost small">Preview</button>';
+ d.querySelector('strong').textContent=topic;
+ d.querySelector('button').onclick=()=>playLesson(topic);
+ document.getElementById('teacherLessons').prepend(d);
+ lessonTotal++;
+ document.getElementById('lessonCount').textContent=lessonTotal;
+ document.getElementById('studentLessonCount').textContent=lessonTotal;
+ toast('Your lesson has been added to the prototype lesson list. Video generation is simulated.');
+}
+
+function registerStudent(){
+ let n=document.getElementById('sname').value.trim();
+ let e=document.getElementById('semail').value.trim();
+ if(!n||!e){toast('Enter the student name and email.');return}
+ studentTotal++;
+ document.getElementById('studentCount').textContent=studentTotal;
+ document.getElementById('sname').value='';
+ document.getElementById('semail').value='';
+ toast('Student registered in this prototype.');
+}
+
+function playLesson(t){
+ document.getElementById('videoTitle').textContent=t;
+ document.getElementById('player').classList.remove('hidden');
+ document.getElementById('playState').textContent='Ready to play';
+ document.getElementById('player').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function togglePlay(){
+ let s=document.getElementById('playState');
+ let b=document.querySelector('.play');
+ if(s.textContent==='Playing preview…'){
+  s.textContent='Paused';b.textContent='▶';
+ }else{
+  s.textContent='Playing preview…';b.textContent='Ⅱ';
+ }
+}
+</script>
+</body>
+</html>
